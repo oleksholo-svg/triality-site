@@ -7,7 +7,36 @@ const fmt=n=>n.toLocaleString('ru-RU');
 const t=document.getElementById('title');
 t.innerHTML=[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
 // анимации появления — после интро-видео (intro.js), если оно ещё идёт
-const startIntro=()=>document.body.classList.add('intro');
+const startIntro=()=>{
+  document.body.classList.add('intro');
+  const lines=[...document.querySelectorAll('.hero .side span')];
+  if(!lines.length||matchMedia('(prefers-reduced-motion: reduce), (max-width: 860px)').matches)return;
+  const words=lines.map(line=>line.textContent);
+  lines.forEach(line=>line.textContent='');
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  async function typeSides(){
+    await wait(650);
+    for(const [index,line] of lines.entries()){
+      const word=words[index],typo=line.dataset.typo;
+      const typed=typo?word.slice(0,-1)+typo:word;
+      line.classList.add('is-typing');
+      for(const [position,letter] of [...typed].entries()){
+        line.textContent+=letter;
+        await wait([82,116,69,95][position%4]);
+      }
+      if(typo){
+        await wait(310);
+        line.textContent=line.textContent.slice(0,-1);
+        await wait(145);
+        line.textContent=word;
+        await wait(165);
+      }
+      line.classList.remove('is-typing');
+      await wait(index===3?260:100);
+    }
+  }
+  typeSides();
+};
 if(document.documentElement.classList.contains('iv'))document.addEventListener('introdone',startIntro,{once:true});else startIntro();
 const tickTxt='<span>TRIALITY<b>•</b>GTA 5 RP<b>•</b>СЕРВЕР BLAINE<b>•</b>НАБОР ОТКРЫТ<b>•</b></span>';
 document.getElementById('tick').innerHTML=tickTxt.repeat(8);

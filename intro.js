@@ -3,6 +3,12 @@
 (function(){
   var html=document.documentElement,seen=false,done=false,timer;
   try{seen=sessionStorage.getItem('introSeen')==='1';sessionStorage.setItem('introSeen','1')}catch(e){}
+  try{
+    if(sessionStorage.getItem('trialityCurtainTarget')===location.href){
+      html.classList.add('fx-arriving');
+      addEventListener('load',function(){html.classList.remove('fx-arriving')},{once:true});
+    }
+  }catch(e){}
   var show=!seen; // показываем и при «уменьшить движение» в системе — так решил владелец сайта
   if(show)html.classList.add('iv');
 
@@ -30,8 +36,8 @@
     v.addEventListener('waiting',arm);
     v.addEventListener('ended',finish);
     v.addEventListener('error',finish);
-    ov.querySelector('button').addEventListener('click',finish);
     v.muted=true;
+    v.playbackRate=1.2;
     try{var p=v.play();if(p&&p.catch)p.catch(finish)}catch(e){finish()}
   }
   if(document.readyState==='loading')document.addEventListener('readystatechange',init,{once:true});else init();

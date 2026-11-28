@@ -1,34 +1,88 @@
 /* Эффекты поверх сайта (логика в fx.js). Классы fx-* включает только fx.js:
    если скрипт не загрузился, сайт выглядит как раньше. */
 
-/* ===== Кастомный курсор (только мышь) ===== */
-html.fx-cur, html.fx-cur *{cursor:none!important}
-.fx-dot,.fx-ring{position:fixed;left:0;top:0;z-index:10001;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
-.fx-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;box-shadow:0 0 10px #d58bff,0 0 20px rgba(180,77,255,.8)}
-.fx-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(213,139,255,.75);
-  box-shadow:0 0 14px rgba(180,77,255,.35),inset 0 0 10px rgba(180,77,255,.2);
-  transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s}
-html.fx-on .fx-dot,html.fx-on .fx-ring{opacity:1}
-/* над ссылкой или кнопкой кольцо растёт и заливается */
-html.fx-hover .fx-ring{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(180,77,255,.14);border-color:#f0cfff}
-html.fx-down .fx-ring{width:28px;height:28px;margin:-14px 0 0 -14px}
-/* над фото «Истории» — подпись в кольце */
-.fx-ring::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;font:600 10px/1 var(--f-head);letter-spacing:.12em;color:#fff;opacity:0;transition:opacity .25s}
-html.fx-view .fx-ring{width:84px;height:84px;margin:-42px 0 0 -42px;background:rgba(120,40,200,.45);border-color:#f0cfff;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-html.fx-view .fx-ring::after{opacity:1}
+header{background:linear-gradient(180deg,#050406,#0c0810);border-bottom:1px solid #211729}
+.nav nav a::after{background:#966caf;box-shadow:none}
+.nav nav a[aria-current=location],.mnav a[aria-current]{color:var(--ink)}
+.nav nav a[aria-current=location]::after{transform:scaleX(1)}
+.mnav a[aria-current]{box-shadow:inset 2px 0 #966caf;padding-inline-start:12px}
+header .nav{transition:padding-block .28s var(--ease)}
+header.fx-compact .nav{padding-block:6px}
+header.fx-compact{box-shadow:0 5px 18px #050406bf}
+.fx-progress{position:absolute;inset:auto 0 -1px;height:2px;background:#b786d5;
+  transform:scaleX(0);transform-origin:left;pointer-events:none}
+.fx-next{position:relative;isolation:isolate;display:grid;place-items:center;width:48px;height:48px;margin:24px auto 0;
+  flex:none;border:1px solid #ac85c1;border-radius:50%;color:#f3e0ff;background:#130c1bdd;
+  transition:background .28s,border-color .28s,box-shadow .35s}
+.fx-next:is(:hover,:focus-visible){background:radial-gradient(circle at 50% 65%,#734497,#251534 75%);
+  border-color:#f3d7ff;box-shadow:0 0 24px #bb71edaa,0 0 0 5px #a66acf30}
+.fx-next::after{content:"";position:absolute;inset:-17px;z-index:-1;pointer-events:none;border-radius:50%;
+  border:1px solid #c482ee;background:radial-gradient(circle,#c482ee55,transparent 70%);
+  opacity:0;transform:scale(.58)}
+.fx-next:is(:hover,:focus-visible)::after{animation:fxNextHalo .95s ease-out}
+.fx-next::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:translateY(-3px) rotate(45deg);animation:fxNextCue 1.5s ease-in-out infinite alternate}
+.fx-next:is(:hover,:focus-visible)::before{animation-play-state:paused}
+@keyframes fxNextCue{to{transform:translateY(2px) rotate(45deg)}}
+@keyframes fxNextHalo{25%{opacity:.8}to{opacity:0;transform:scale(1.35)}}
+#about > .fx-next{position:relative;z-index:2;margin:10px auto 0}
+#about > .fx-next + .stats{margin-top:16px}
+main > section.wrap[id]{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 64px);
+  scroll-margin-top:64px;margin-block:0;padding-block:32px}
+main > section.wrap[id] > .shead{margin-top:0}
+.phero-perekup{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 38px)}
+main > section:is(.final,.join)[id]{min-height:0;padding-block:clamp(58px,9vh,100px) 24px}
+main + footer{margin-top:0;padding-top:24px}
+.fx-scene{position:fixed;z-index:12;inset:0;pointer-events:none;overflow:clip;opacity:0;
+  mix-blend-mode:screen;transition:opacity .45s ease}
+.fx-scene::before{content:"";position:absolute;inset:-20%;
+  background:radial-gradient(ellipse at 52% 72%,#b157d980,transparent 47%),
+    radial-gradient(ellipse at 20% 63%,#764bc06b,transparent 42%),
+    radial-gradient(ellipse at 84% 80%,#a129a86b,transparent 35%);
+  transform:translateY(12%) scale(1.04);transition:transform .65s var(--ease)}
+.fx-scene.fx-scene-cross{animation:fxSceneCross .95s ease-out}
+.fx-scene.fx-scene-cross::before{animation:fxSceneRise .95s ease-out}
+@keyframes fxSceneCross{0%,100%{opacity:0}28%{opacity:.68}}
+@keyframes fxSceneRise{from{transform:translateY(24%) scale(1)}to{transform:translateY(-25%) scale(1.24)}}
+.fx-shards{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:clip}
+.fx-shard{position:absolute;display:block;opacity:0;aspect-ratio:1;pointer-events:none;
+  clip-path:polygon(50% 0,88% 22%,100% 55%,55% 100%,14% 75%,0 37%);
+  background:conic-gradient(from 30deg,#9b42e1,#f0ceff,#4b1675,#d38bff,#9b42e1)}
+.shead,.join h2,.final h2{position:relative}
+.fx-line-visible::after{content:"";position:absolute;inset:auto 0 -9px;height:1px;
+  background:linear-gradient(90deg,#d5a2ef,#7b499c55 65%,transparent);
+  transform-origin:left;animation:fxLineDraw .8s var(--ease) both;pointer-events:none}
+.join .fx-line-visible::after,.final .fx-line-visible::after{inset-inline:20%;transform-origin:center}
+@keyframes fxLineDraw{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){
+  header .nav,.fx-next{transition:none}
+  .fx-next::before,.fx-next::after,.fx-line-visible::after{animation:none}
+  .fx-scene{display:none}
+}
+
+@media (hover:hover) and (pointer:fine){
+  html,body *{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEBSURBVDhPzVKhcoQwFFwZGRmJjKysRJ7MJ/AJSBw4JBKJRCKRSCSyEomkjrrX2UzSucldO63rzuzMy+Rt3mYT4D9CAcgDdbr5Hdg4KKUkz3NPrbUAmAGYtPke3NyrqpLrumRZFk/WbduKUuodgE1FEWPTNLJtm1hrOc2Tk6dpkmEYuF5TEWGMMXKep2RZ9iWM5DX2fY+HvqZi55zzE1JhZNd1UpYl6zIVF0VRRGtPyXszDwBVKra0dByHt5gKSYbH9AHcUjGxjeMofd8/CGl3XVfWR/gDD3jRWn/M8+wb67r2jOsQ5NOpEUzyjfb4bCSDDBN/FEbQFhubQPeXL/orfAKt/KTAancSMgAAAABJRU5ErkJggg==") 7 7,auto!important}
+}
 
 /* ===== Дым на фоне всего сайта (текстура рисуется в fx.js) ===== */
 .fx-smoke{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;animation:fxSmokeIn 3s 1s ease forwards}
-.fx-smoke i{position:absolute;top:-10%;left:0;width:200%;height:120%;background-repeat:repeat;will-change:transform;filter:blur(2px)}
-.fx-smoke i:nth-child(1){background-size:900px 900px;opacity:.55;animation:fxSmokeA 90s linear infinite}
-.fx-smoke i:nth-child(2){background-size:1400px 1400px;opacity:.4;animation:fxSmokeB 130s linear infinite;background-position:400px 300px}
+.fx-smoke i{position:absolute;inset:-20%;background-repeat:repeat;will-change:transform;filter:blur(2px)}
+.fx-smoke i:nth-child(1){background-size:900px 900px;opacity:.55;animation:fxSmokeA 48s ease-in-out infinite}
+.fx-smoke i:nth-child(2){background-size:1400px 1400px;opacity:.4;animation:fxSmokeB 65s ease-in-out infinite;background-position:400px 300px}
+.fx-smoke canvas{display:none;width:100%;height:100%}
+.fx-smoke-rendered canvas{display:block}
+.fx-smoke-rendered i{display:none}
 @keyframes fxSmokeIn{to{opacity:1}}
-/* сдвиг ровно на размер плитки: цикл без скачка */
-@keyframes fxSmokeA{from{transform:translate3d(0,0,0)}to{transform:translate3d(-900px,0,0)}}
-@keyframes fxSmokeB{from{transform:translate3d(-1400px,0,0)}to{transform:translate3d(0,0,0)}}
-
-/* искры за курсором */
-#fxTrail{position:fixed;inset:0;width:100%;height:100%;z-index:10000;pointer-events:none}
+@keyframes fxSmokeA{
+  22%{transform:translate3d(8%,4%,0) scale(1.04)}
+  49%{transform:translate3d(2%,-8%,0) scale(1.13)}
+  73%{transform:translate3d(-7%,-3%,0) scale(1.06)}
+}
+@keyframes fxSmokeB{
+  27%{transform:translate3d(-6%,7%,0) scale(1.12)}
+  53%{transform:translate3d(7%,3%,0) scale(1.03)}
+  78%{transform:translate3d(4%,-7%,0) scale(1.08)}
+}
 
 /* ===== Буквы заголовков секций вылетают по очереди ===== */
 .fx-split .fx-ch{display:inline-block;white-space:pre;opacity:0;transform:translateY(.6em) rotate(6deg);filter:blur(8px);
@@ -36,15 +90,14 @@ html.fx-view .fx-ring::after{opacity:1}
 .fx-split.fx-in .fx-ch{opacity:1;transform:none;filter:none}
 
 /* ===== Шторка при переходе по меню ===== */
-.fx-curtain{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;place-items:center;
-  background:linear-gradient(180deg,#1a0a2b,#07040c 60%);clip-path:inset(100% 0 0 0);transition:clip-path .55s cubic-bezier(.7,0,.3,1)}
-.fx-curtain b{font:400 clamp(28px,6vw,72px)/1 var(--f-logo);letter-spacing:.16em;color:var(--ink);text-shadow:0 0 30px rgba(200,140,255,.6);
+.fx-curtain,html.fx-arriving::after{position:fixed;inset:0;z-index:10002;pointer-events:none;display:grid;place-items:center;
+  background:#000;clip-path:inset(100% 0 0 0);transition:clip-path .55s cubic-bezier(.7,0,.3,1)}
+.fx-curtain b,html.fx-arriving::after{font:400 clamp(28px,6vw,72px)/1 var(--f-logo);letter-spacing:.16em;color:var(--ink);text-shadow:0 0 30px rgba(255,255,255,.3)}
+html.fx-arriving::after{content:'TRIALITY';clip-path:none;pointer-events:auto;transition:none}
+.fx-curtain b{
   opacity:0;transform:translateY(20px);transition:opacity .4s,transform .55s var(--ease)}
 .fx-curtain.in{clip-path:inset(0 0 0 0);pointer-events:auto}
 .fx-curtain.in b{opacity:1;transform:none;transition-delay:.15s}
 .fx-curtain.out{clip-path:inset(0 0 100% 0)}
-
-/* ===== Магнитные кнопки: свойство translate не мешает их transform-анимациям ===== */
-.fx-mag{transition-property:transform,box-shadow,border-color,background,filter,translate!important;transition-duration:.35s!important}
-.fx-mag.fx-pull{transition-duration:.35s,.35s,.35s,.35s,.35s,.08s!important}
+.fx-curtain.ready b{transition:none}
 

@@ -38,14 +38,13 @@ html.iv #iv,#iv.out{display:block}
 html.iv{overflow:hidden}
 #iv video{display:block;width:100%;height:100%;object-fit:cover}
 @media (orientation:portrait){#iv video{object-fit:contain}}
-#iv .pill{position:absolute;z-index:1;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
 #iv.out{opacity:0;transition:opacity .6s ease;pointer-events:none}
 @keyframes fogA{to{transform:translate(28vw,18vh) scale(1.15)}}
 @keyframes fogB{to{transform:translate(-30vw,-14vh) scale(1.2)}}
 @keyframes fogC{to{transform:translate(22vw,-10vh) scale(.9)}}
 
 /* Шапка */
-header{position:sticky;top:0;z-index:20;background:rgba(7,4,12,.95);border-bottom:1px solid rgba(180,77,255,.12)}
+header{position:sticky;top:0;z-index:20}
 .nav{display:flex;align-items:center;gap:28px;padding-block:14px}
 .logo{font-family:var(--f-logo);letter-spacing:.18em;font-size:17px;transition:text-shadow .4s,color .3s}
 .logo:hover{color:#fff;text-shadow:0 0 18px rgba(200,120,255,.9),0 0 36px rgba(180,77,255,.5)}
@@ -79,8 +78,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,4,12,.95);border-botto
 .big{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:16px 46px;min-height:60px;border-radius:99px;
   font-family:var(--f-head);font-weight:800;font-size:clamp(16px,2vw,22px);letter-spacing:.06em;color:#fff;border:2px solid #fff;
   background:linear-gradient(180deg,#cf68ff 0%,#8a2be2 100%);box-shadow:0 0 0 3px rgba(207,104,255,.4),0 0 30px rgba(200,120,255,.8);
-  transition:transform .28s var(--ease),filter .28s,box-shadow .28s;text-shadow:0 2px 5px rgba(0,0,0,.5)}
-.big:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12);box-shadow:0 0 0 4px rgba(230,150,255,.6),0 0 40px rgba(220,150,255,1)}
+  transition:filter .28s,box-shadow .28s;text-shadow:0 2px 5px rgba(0,0,0,.5)}
+.big:hover,.big:focus-visible{filter:brightness(1.12);box-shadow:0 0 0 4px rgba(230,150,255,.6),0 0 40px rgba(220,150,255,1)}
 .big svg{width:26px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;transition:transform .35s var(--ease)}
 .big:hover svg{transform:translateX(8px)}
 .meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
@@ -129,6 +128,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,4,12,.95);border-botto
 .faq summary::after{content:"+";position:absolute;right:20px;top:50%;translate:0 -50%;font-size:22px;color:var(--vio2);transition:rotate .3s var(--ease)}
 .faq details[open] summary::after{rotate:45deg}
 .faq details p{margin:0;padding:0 20px 18px;font-size:14px;color:var(--ink2)}
+@supports (interpolate-size:allow-keywords){
+  .faq details{interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0;overflow:clip;opacity:0;
+    transition:block-size .56s var(--ease),opacity .36s ease,content-visibility .56s allow-discrete}
+  .faq details[open]::details-content{block-size:auto;opacity:1}
+  @media (prefers-reduced-motion:reduce){
+    .faq details::details-content,.faq summary::after{transition:none}
+  }
+}
 .faq a,.card a.lnk,.prose a{color:var(--vio2);text-decoration:underline;text-underline-offset:3px}
 
 /* Текстовый блок */
@@ -141,8 +149,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,4,12,.95);border-botto
 .final p{color:var(--ink2);margin:10px auto 0}
 
 /* Ссылки на другие страницы */
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
-.more a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.more.single{width:min(100%,360px);margin-inline:auto}
+.more a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:14px;padding:18px 22px;border-radius:16px;border:1px solid var(--line);background:var(--card);
   font-family:var(--f-head);font-weight:500;font-size:15px;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
 .more a:hover{transform:translateY(-3px);border-color:rgba(214,150,255,.7);box-shadow:0 12px 28px -12px rgba(180,77,255,.7)}
 .more small{display:block;font-family:var(--f-body);font-weight:400;font-size:13px;color:var(--ink2);margin-top:2px}
