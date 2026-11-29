@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 * * * *'   # раз в час проверяет, не вышла ли новая версия
+    - cron: '17 * * * *'   # раз в час проверяет версию и счётчик скачиваний
   workflow_dispatch:        # кнопка "Run workflow" для ручного запуска
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Узнать последнюю версию
+      - name: Проверить версию и счётчик скачиваний
         id: ver
         run: |
           set -euo pipefail
@@ -38,9 +38,15 @@ jobs:
           tag=$(printf '%s' "$url" | sed -n 's#.*/releases/download/\([^/]*\)/.*#\1#p')
           if [ -z "$tag" ]; then echo "Не удалось определить версию релиза"; exit 1; fi
           live=$(curl -fsSL --max-time 20 "$SITE_URL/perekup-version.txt" 2>/dev/null | tr -d '[:space:]' || true)
+          live_count=$(curl -fsSL --max-time 10 "$SITE_URL/perekup-download-count.txt" 2>/dev/null | tr -d '[:space:]' || true)
+          if [[ ! "$live_count" =~ ^[0-9]+$ ]]; then live_count=''; fi
+          count=$(curl -fsSL --max-time 10 'https://triality.goatcounter.com/counter/download-perekup.json' |
+            jq -er '.count | tostring | select(test("^[0-9]+([ ,][0-9]{3})*$")) | gsub("[ ,]"; "")' || true)
+          count="${count:-$live_count}"
           echo "Последний релиз: $tag, на сайте: ${live:-нет}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$live" = "$tag" ]; then
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$live" = "$tag" ] && [ "$live_count" = "$count" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -54,6 +60,7 @@ jobs:
         if: steps.ver.outputs.skip != 'true'
         env:
           TAG: ${{ steps.ver.outputs.tag }}
+          DOWNLOAD_COUNT: ${{ steps.ver.outputs.count }}
         run: |
           set -euo pipefail
           curl -fL --retry 3 -o "$APP_FILE" "https://github.com/$APP_REPO/releases/download/$TAG/$APP_FILE"
@@ -61,6 +68,7 @@ jobs:
           if [ "$size" -lt 100000 ]; then echo "Файл слишком маленький: $size байт"; exit 1; fi
           if [ "$(head -c 2 "$APP_FILE")" != "MZ" ]; then echo "Это не exe-файл"; exit 1; fi
           printf '%s\n' "$TAG" > perekup-version.txt
+          if [ -n "$DOWNLOAD_COUNT" ]; then printf '%s\n' "$DOWNLOAD_COUNT" > perekup-download-count.txt; fi
           echo "Готово: $APP_FILE $TAG, $size байт"
 
       - name: Upload artifact

@@ -4,6 +4,24 @@
 (function(){
 const html=document.documentElement;
 const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+const downloadCount=document.getElementById('dlCount');
+if(downloadCount){
+  fetch('/perekup-download-count.txt',{cache:'no-store'})
+    .then(response=>response.ok?response.text():null)
+    .then(value=>{
+      const count=value?.trim();
+      if(!/^\d+$/.test(count||''))return;
+      const n=Number(count);
+      if(!Number.isSafeInteger(n))return;
+      const last=n%10,lastTwo=n%100;
+      const word=last===1&&lastTwo!==11?'скачивание':last>=2&&last<=4&&(lastTwo<12||lastTwo>14)?'скачивания':'скачиваний';
+      downloadCount.querySelector('b').textContent=n.toLocaleString('ru-RU');
+      downloadCount.querySelector('.w').textContent=word;
+      downloadCount.hidden=false;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>downloadCount.classList.add('on')));
+    }).catch(()=>{});
+}
 const scene=document.createElement('div');
 scene.className='fx-scene';scene.setAttribute('aria-hidden','true');
 document.body.append(scene);
@@ -129,6 +147,7 @@ async function revealPage(){
 }
 function scrollToSection(section){
   section.scrollIntoView({behavior:'instant',block:'start'});
+  section.classList.add('fx-scroll-target');
   if(!section.hasAttribute('tabindex'))section.setAttribute('tabindex','-1');
   section.focus({preventScroll:true});
 }

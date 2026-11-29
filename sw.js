@@ -6,7 +6,7 @@
 //    следующего захода (сначала показывается старая копия из кеша, а в фоне качается новая);
 //  - удалил с сайта много файлов и хочешь очистить кеш у посетителей.
 // Если менял только index.html (тексты, разметку) — версию менять НЕ нужно: страница всегда берётся из сети.
-// Видео (*.mp4), exe и perekup-version.txt сюда не попадают вообще.
+// Видео (*.mp4), exe и актуальные данные Перекупа сюда не попадают.
 const CACHE_VERSION = 'v9';
 const CACHE = 'triality-' + CACHE_VERSION;
 
@@ -25,8 +25,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   const own = url.origin === self.location.origin;
-  // exe/версия обновляются при каждой публикации, видео идут кусками (Range) — не трогаем
-  if (own && /\.(exe|mp4)$|\/perekup-version\.txt$/i.test(url.pathname)) return;
+  // Не кешируем установщик, счётчик, версию и видео с Range-запросами.
+  if (own && /\.(exe|mp4)$|\/perekup-(version|download-count)\.txt$/i.test(url.pathname)) return;
 
   if (req.mode === 'navigate') {
     if (!own) return;

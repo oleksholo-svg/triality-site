@@ -6,6 +6,7 @@ header{background:linear-gradient(180deg,#050406,#0c0810);border-bottom:1px soli
 .nav nav a[aria-current=location],.mnav a[aria-current]{color:var(--ink)}
 .nav nav a[aria-current=location]::after{transform:scaleX(1)}
 .mnav a[aria-current]{box-shadow:inset 2px 0 #966caf;padding-inline-start:12px}
+.fx-scroll-target:focus{outline:none}
 header .nav{transition:padding-block .28s var(--ease)}
 header.fx-compact .nav{padding-block:6px}
 header.fx-compact{box-shadow:0 5px 18px #050406bf}
