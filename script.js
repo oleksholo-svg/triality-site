@@ -6,7 +6,7 @@ const reduce=false; // анимации у всех, даже при «умен�
 const fmt=n=>n.toLocaleString('ru-RU');
 const t=document.getElementById('title');
 t.innerHTML=[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
-// анимации появления — после интро-видео (intro.js), если оно ещё идёт
+// анимации появления - после интро-видео (intro.js), если оно ещё идёт
 const startIntro=()=>{
   document.body.classList.add('intro');
   const lines=[...document.querySelectorAll('.hero .side span')];

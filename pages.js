@@ -1,6 +1,6 @@
 // Скрипт отдельных страниц (perekup/, join/). На главной работает script.js.
 (function(){
-const reduce=false; // анимации у всех, даже при «уменьшить движение» в системе — как на главной (так решил владелец сайта)
+const reduce=false; // анимации у всех, даже при «уменьшить движение» в системе - как на главной (так решил владелец сайта)
 
 // Мобильное меню
 const bg=document.getElementById('burger'),mn=document.getElementById('mnav');
@@ -59,7 +59,7 @@ if(cv&&cv.getContext){
   requestAnimationFrame(draw);
 }
 
-// 3D-наклон карточек за курсором — тот же, что на главной (только мышь)
+// 3D-наклон карточек за курсором - тот же, что на главной (только мышь)
 if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   // [селектор, макс. угол, [слой внутри, глубина сдвига в px]]
   const cfg=[

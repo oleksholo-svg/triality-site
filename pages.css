@@ -188,7 +188,7 @@ footer>*:not(.ground){position:relative;z-index:2}
 @media (max-width:420px){.logo{font-size:14px}.pill.solid{padding:7px 12px;font-size:12px}.grid{grid-template-columns:1fr}}
 
 
-/* ===== 3D-наклон карточек за курсором — как на главной (включает pages.js, только для мыши) ===== */
+/* ===== 3D-наклон карточек за курсором - как на главной (включает pages.js, только для мыши) ===== */
 .tilt{position:relative}
 html .tilt:not(.pre){transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
   transition:transform .6s var(--ease),box-shadow .5s,border-color .35s,opacity .9s var(--ease)}

@@ -5,7 +5,7 @@
 //    версию как можно скорее. Без смены версии новый файл всё равно подтянется сам, но только со
 //    следующего захода (сначала показывается старая копия из кеша, а в фоне качается новая);
 //  - удалил с сайта много файлов и хочешь очистить кеш у посетителей.
-// Если менял только index.html (тексты, разметку) — версию менять НЕ нужно: страница всегда берётся из сети.
+// Если менял только index.html (тексты, разметку) - версию менять НЕ нужно: страница всегда берётся из сети.
 // Видео (*.mp4), exe и актуальные данные Перекупа сюда не попадают.
 const CACHE_VERSION = 'v9';
 const CACHE = 'triality-' + CACHE_VERSION;
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
 
   if (req.mode === 'navigate') {
     if (!own) return;
-    // HTML: сначала сеть (новая версия сайта видна сразу), без сети — из кеша
+    // HTML: сначала сеть (новая версия сайта видна сразу), без сети - из кеша
     e.respondWith(fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
@@ -39,7 +39,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Картинки, скрипты, манифест, Google Fonts: из кеша, в фоне обновляем. Остальное (goatcounter и т.п.) — мимо.
+  // Картинки, скрипты, манифест, Google Fonts: из кеша, в фоне обновляем. Остальное (goatcounter и т.п.) - мимо.
   if (!own && !FONT_HOSTS.includes(url.hostname)) return;
   e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => {
     const net = fetch(req).then(res => {

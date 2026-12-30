@@ -9,7 +9,7 @@
       addEventListener('load',function(){html.classList.remove('fx-arriving')},{once:true});
     }
   }catch(e){}
-  var show=!seen; // показываем и при «уменьшить движение» в системе — так решил владелец сайта
+  var show=!seen; // показываем и при «уменьшить движение» в системе - так решил владелец сайта
   if(show)html.classList.add('iv');
 
   function finish(){
@@ -22,11 +22,11 @@
     html.classList.remove('iv');
     document.dispatchEvent(new Event('introdone'));
   }
-  // Если видео не заиграло (или застряло) за 3 с — показываем сайт. Таймер стартует сразу, даже до разбора body.
+  // Если видео не заиграло (или застряло) за 3 с - показываем сайт. Таймер стартует сразу, даже до разбора body.
   function arm(){clearTimeout(timer);timer=setTimeout(finish,3000)}
   if(show)arm();
 
-  // readyState 'interactive' наступает раньше, чем выполняются defer-скрипты, — видео стартует как можно раньше
+  // readyState 'interactive' наступает раньше, чем выполняются defer-скрипты, - видео стартует как можно раньше
   function init(){
     var ov=document.getElementById('iv');
     if(!show){if(ov)ov.remove();return}
