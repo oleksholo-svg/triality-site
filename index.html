@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Безопасность -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://triality.goatcounter.com/count; media-src 'self'; manifest-src 'self'; connect-src 'self' https://triality.goatcounter.com/count; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://triality.goatcounter.com/count; media-src 'self'; manifest-src 'self'; connect-src 'self' https://triality-cinema.sillydev.app/api/member-count https://triality.goatcounter.com/count; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -501,7 +501,7 @@ html.iv{overflow:hidden}
       <a class="fx-next" href="#leader" aria-label="Следующий раздел - Лидерка"></a>
       <div class="stats">
         <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
-        <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3.3-6 7-6s6.5 2 7 6"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/></svg><div><b><span data-count="250">250</span>+</b><small>участников</small></div></div>
+        <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3.3-6 7-6s6.5 2 7 6"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/></svg><div><b><span id="family-count">—</span></b><small>участников</small></div></div>
         <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg><div><b>24/7</b><small>онлайн</small></div></div>
       </div>
     </div>
@@ -622,7 +622,7 @@ html.iv{overflow:hidden}
   <div class="cnt" id="lbC"></div>
 </div>
 
-<script src="script.js?v=25" defer></script>
+<script src="script.js?v=26" defer></script>
 <script src="fx.js?v=25" defer></script>
 <!-- Счётчик посещений GoatCounter -->
 <script data-goatcounter="https://triality.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

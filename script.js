@@ -45,7 +45,50 @@ bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expand
 mn.addEventListener('click',e=>{if(e.target.tagName==='A'){mn.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
 function count(el){const end=+el.dataset.count;if(reduce||end<2){el.textContent=fmt(end);return}
   const t0=performance.now(),d=1800;(function f(n){const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,4);el.textContent=fmt(Math.round(end*e));if(p<1)requestAnimationFrame(f)})(t0)}
+function watchFamilyCount(el){
+  const key='triality-family-v1';
+  const valid=data=>Number.isSafeInteger(data?.count)&&data.count>=0&&Number.isSafeInteger(data.updated_at)&&data.updated_at>0;
+  let previous=null;
+  function show(data,stale){
+    if(previous===null&&!stale){
+      el.dataset.count=data.count;
+      counted.add(el);
+      count(el);
+    }else{
+      el.textContent=fmt(data.count);
+    }
+    previous=data;
+    el.title=(stale?'Нет связи. Последнее обновление ':'Участники семьи в Discord · ')+new Date(data.updated_at*1000).toLocaleString('ru-RU');
+    if(stale)el.textContent+='*';
+  }
+  async function refresh(){
+    try{
+      const res=await fetch('https://triality-cinema.sillydev.app/api/member-count',{
+        credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)
+      });
+      if(!res.ok)throw Error();
+      const data=await res.json();
+      if(!valid(data))throw Error();
+      show(data,false);
+      try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+    }catch{
+      if(!previous){
+        try{
+          const saved=JSON.parse(localStorage.getItem(key));
+          if(valid(saved))previous=saved;
+        }catch{}
+      }
+      if(previous)show(previous,true);
+      else el.title='Количество участников временно недоступно';
+    }finally{
+      setTimeout(refresh,60000);
+    }
+  }
+  refresh();
+}
 const counted=new WeakSet();
+const familyCount=document.getElementById('family-count');
+if(familyCount)watchFamilyCount(familyCount);
 function runCounts(root){root.querySelectorAll('[data-count]').forEach(el=>{if(!counted.has(el)){counted.add(el);count(el)}})}
 if('IntersectionObserver' in window&&!reduce){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.remove('pre');runCounts(el);io.unobserve(el)}}),{threshold:.15});
